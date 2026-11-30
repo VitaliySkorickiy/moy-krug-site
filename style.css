@@ -171,6 +171,24 @@ h2 { font-size: clamp(22px, 3.4vw, 32px); margin: 0 0 18px; letter-spacing: -0.0
 .site-footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
 .site-footer p { margin: 4px 0; }
 
+
+.btn[disabled], button.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.pay-box {
+  margin-top: 28px;
+  padding: 24px 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.pay-box h3 { margin: 0 0 12px; font-size: 20px; }
+.pay-box p { margin: 0 0 12px; }
+.pay-box ul { margin: 0 0 14px; padding-left: 20px; color: var(--muted); }
+#robokassa-payment { margin: 16px 0; }
+
 @media (max-width: 900px) {
   .hero-grid, .price-grid { grid-template-columns: 1fr; }
   .hero-grid { gap: 28px; }
