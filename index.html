@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2979ff">
 <link rel="canonical" href="https://vitaliyskorickiy.github.io/moy-krug-site/">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="site-header">
@@ -35,7 +35,7 @@
       <p class="lead">Ложный PIN открывает пустое приложение. Базу можно стереть одной кнопкой и вернуть из копии. Циклы и мелкие нюансы каждой — только у тебя: без облака, без регистрации и без скриншотов.</p>
       <div class="actions">
         <a class="btn" href="https://github.com/VitaliySkorickiy/moy-krug-site/releases/latest/download/moy-krug.apk">Скачать APK</a>
-        <a class="btn ghost" href="https://t.me/moykrug_app_bot">Купить PRO — 490 ₽</a>
+        <a class="btn ghost" href="#price">Купить PRO — 490 ₽</a>
       </div>
       <p class="note">Один профиль бесплатно · PRO 490 ₽ навсегда · без подписки</p>
     </div>
@@ -175,38 +175,55 @@
       <li>Запустите приложение, придумайте PIN и примите условия: публичную оферту и политику конфиденциальности.</li>
       <li>Ключ PRO активируется в «Настройках» приложения.</li>
     </ol>
-    <p class="note">Файл появится в разделе релизов репозитория сайта, как только будет собрана публикационная сборка. Сейчас ссылка уже проставлена, чтобы после загрузки релиза ничего не менять на сайте.</p>
-    <p class="note">Мы не собираем данные об установках. Канал приложения: <a href="https://t.me/moykrug_app">https://t.me/moykrug_app</a>.</p>
+    <p class="note">Установочный файл также можно получить в боте командой /install. Канал приложения: <a href="https://t.me/moykrug_app">https://t.me/moykrug_app</a>.</p>
   </div>
 </section>
 
 <section class="section tinted" id="price">
-  <div class="wrap price-grid">
-    <div>
-      <h2>Сколько стоит</h2>
-      <p class="lead">Разовая покупка, без подписки. Оплата в Telegram-боте: перевод по СБП, ключ приходит в чат.</p>
-      <p>Бесплатная версия: один профиль, календарь, заметки, шифрование, ложный PIN, стирание и резервная копия. PRO снимает лимит на число профилей навсегда.</p>
+  <div class="wrap">
+    <h2>Купить PRO</h2>
+    <p class="lead">Разовая покупка за 490 ₽, без подписки и автопродления. Оплатить можно на этой странице или в Telegram-боте.</p>
+    <div class="price-grid">
+      <div>
+        <p><strong>Что вы получаете.</strong> Цифровой ключ активации PRO: без лимита профилей, все текущие и будущие обновления приложения и поддержка в Telegram. Бесплатная версия: один профиль, календарь, заметки, шифрование, ложный PIN, стирание и резервная копия.</p>
+        <h3 class="subhead">Как получить ключ</h3>
+        <p>Товар — цифровой ключ. Физическая доставка не выполняется, стоимость доставки 0 ₽. После оплаты ключ направляется на электронную почту, указанную при оплате на сайте, и его можно запросить в боте <a href="https://t.me/moykrug_app_bot">@moykrug_app_bot</a>. Обычно ключ приходит в течение нескольких минут, не позднее 3 календарных дней. Активируйте ключ в «Настройках» приложения.</p>
+        <h3 class="subhead">Способы оплаты</h3>
+        <ul>
+          <li>банковская карта или СБП через платёжный сервис Robokassa — на этой странице;</li>
+          <li>перевод по СБП через Telegram-бота <a href="https://t.me/moykrug_app_bot">@moykrug_app_bot</a>.</li>
+        </ul>
+        <p>Оплачивая, вы принимаете <a href="offer.html">публичную оферту</a> и <a href="privacy.html">политику конфиденциальности</a>. Условия возврата — в <a href="refund.html">политике возврата</a>.</p>
+      </div>
+      <div class="price-card">
+        <div class="price">490 ₽</div>
+        <div class="price-sub">навсегда</div>
+        <ul>
+          <li>Без лимита профилей</li>
+          <li>Все текущие и будущие обновления приложения</li>
+          <li>Поддержка в Telegram</li>
+        </ul>
+        <a class="btn full" href="#robokassa">Оплатить на сайте</a>
+      </div>
     </div>
-    <div class="price-card">
-      <div class="price">490 ₽</div>
-      <div class="price-sub">навсегда</div>
-      <ul>
-        <li>Без лимита профилей</li>
-        <li>Все текущие и будущие обновления приложения</li>
-        <li>Поддержка в Telegram</li>
-      </ul>
-      <a class="btn full" href="https://t.me/moykrug_app_bot">Получить ключ</a>
+    <div class="pay-box" id="robokassa">
+      <h3>Оплатить на этом сайте</h3>
+      <p>Стоимость: 490 ₽ один раз. Оплата банковской картой или через СБП. Платёж обрабатывает сервис Robokassa. Данные банковской карты продавец не получает и не хранит.</p>
+      <div id="robokassa-payment">
+        <button type="button" class="btn full" disabled aria-disabled="true">Оплатить 490 ₽ через Robokassa</button>
+      </div>
+      <p class="note">Форма оплаты Robokassa размещается в этом блоке. Ключ также можно купить переводом по СБП в боте <a href="https://t.me/moykrug_app_bot">@moykrug_app_bot</a> — ключ придёт в чат.</p>
     </div>
   </div>
 </section>
 
 <section class="section" id="how">
   <div class="wrap">
-    <h2>Как купить</h2>
+    <h2>Как купить PRO</h2>
     <ol class="steps">
-      <li><strong>Напишите боту.</strong> Откройте <a href="https://t.me/moykrug_app_bot">@moykrug_app_bot</a> и нажмите «Купить» или отправьте /buy.</li>
-      <li><strong>Оплатите.</strong> Переведите 490 ₽ по СБП по реквизитам, которые пришлёт бот.</li>
-      <li><strong>Получите ключ.</strong> После подтверждения оплаты бот пришлёт ключ. Активируйте его в «Настройках» приложения.</li>
+      <li><strong>На сайте.</strong> В разделе «Купить PRO» оплатите 490 ₽ картой или через СБП (Robokassa). Ключ придёт на электронную почту, указанную при оплате. Его также можно запросить в <a href="https://t.me/moykrug_app_bot">@moykrug_app_bot</a>.</li>
+      <li><strong>В Telegram-боте.</strong> Откройте <a href="https://t.me/moykrug_app_bot">@moykrug_app_bot</a>, нажмите «Купить» или отправьте /buy. Переведите 490 ₽ по СБП по реквизитам, которые пришлёт бот. Ключ придёт в чат.</li>
+      <li><strong>Активируйте ключ</strong> в «Настройках» приложения.</li>
     </ol>
     <p class="note">Новости и инструкции — в открытом канале <a href="https://t.me/moykrug_app">@moykrug_app</a>. Приложение для Android 7.0 и выше.</p>
   </div>
