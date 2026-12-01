@@ -1,0 +1,55 @@
+name: Publish APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v1.6.0
+        required: true
+        type: string
+      title:
+        description: Release title
+        required: true
+        type: string
+      apk_url:
+        description: Public URL of the APK to attach
+        required: true
+        type: string
+      asset_name:
+        description: Asset filename, e.g. voicetask.apk
+        required: true
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download and verify APK
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: |
+          set -euo pipefail
+          curl -sL --fail -o "$ASSET_NAME" "$APK_URL"
+          ls -lh "$ASSET_NAME"
+          python3 - <<'PY'
+          import os, sys, zipfile
+          name = os.environ["ASSET_NAME"]
+          size = os.path.getsize(name)
+          if size < 1_000_000:
+              sys.exit(f"APK too small: {size}")
+          if not zipfile.is_zipfile(name):
+              sys.exit("file is not a valid APK/zip")
+          print(f"ok {name} {size}")
+          PY
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: ${{ inputs.title }}
+          files: ${{ inputs.asset_name }}
+          make_latest: true
+          fail_on_unmatched_files: true
